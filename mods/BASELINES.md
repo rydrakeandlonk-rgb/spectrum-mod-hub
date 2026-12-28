@@ -1,6 +1,6 @@
 # Legacy baseline provenance
 
-The four existing production mods have now been imported as frozen source snapshots under their respective `legacy/` directories.
+The four existing production mod projects have been brought into this repository as frozen snapshots under their respective `legacy/` directories. The snapshots preserve the mod-owned source, project/build files, documentation, manifests, workflows, tests and relevant assets.
 
 **Verification:** each included source/project/documentation file was fetched from its pinned upstream commit and its Git blob SHA was compared with the imported file in this repository. All included files matched; no missing files or blob mismatches were found.
 
@@ -14,11 +14,11 @@ The four existing production mods have now been imported as frozen source snapsh
 ## Snapshot rules and exclusions
 
 - Every snapshot was imported from the exact commit SHA above, not from a moving branch.
-- Source, project/build files, documentation, manifests, workflows and relevant assets/configuration were preserved.
-- R.E.P.O.: excluded the 363 tracked files under upstream `Uploads/` (game-install dumps, decompiled game code, managed assemblies and bundled archives), plus four root binary/archive artifacts and `icon.png`.
-- PEAK: excluded the 1,311 tracked files under upstream `Uploads/` (game-install data and managed assemblies).
+- Mod-owned source, project/build files, documentation, manifests, workflows, tests and relevant assets/configuration were preserved.
+- R.E.P.O.: excluded the 363 tracked files under upstream `Uploads/` (game-install dumps, decompiled game code and managed assemblies), plus four root binary/archive artifacts and `icon.png`.
+- PEAK: excluded the 1,311 tracked files under upstream `Uploads/` (game-install data and decompiled/managed game assemblies).
 - Stardew Valley and Minecraft: all 44 and 12 tracked files respectively were included.
-- No credentials or local machine state were intentionally copied.
+- These exclusions are game-install/decompiler material rather than the mod projects themselves. No credentials or local machine state were intentionally copied.
 - Each `legacy/README.md` records its source, pinned commit, import date, exclusions and verification; the original upstream README is retained as `UPSTREAM-README.md`.
 - Keep legacy snapshots frozen. All edits, refactors and new development belong in `standalone/`.
 

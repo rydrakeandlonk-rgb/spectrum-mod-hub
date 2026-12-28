@@ -27,7 +27,7 @@ The Mod Hub is a new product surface. The existing Control Center, Event Hub, an
 ## 3. Guiding rules
 
 1. No breaking changes to existing production repositories or deployments as part of standalone development.
-2. Audit actual code before deciding migration details.
+2. Consolidate the existing game-mod repositories into this repository before beginning standalone migration work.
 3. Separate website authentication from local game-mod authentication.
 4. Do not put client secrets or server credentials in distributed client software.
 5. Do not make the installer a prerequisite for direct downloads.
@@ -48,16 +48,21 @@ The Mod Hub is a new product surface. The existing Control Center, Event Hub, an
 - [ ] Add CI checks for documentation and future code.
 - **Exit criteria:** project scope and rules are recorded; no production project has been modified.
 
-### Phase 1 — Existing-system audit
-- [ ] Confirm canonical source repositories, branches, current releases and game/runtime versions for every mod.
-- [ ] Map every call from each mod to Control Center, Event Hub, Game Mods worker, Base Mod, Twitch, and any other service.
-- [ ] Identify authentication, token storage, event transport, configuration, permissions, update and telemetry dependencies.
-- [ ] Classify each feature as core standalone, optional hosted enhancement, or deferred/out of scope.
-- [ ] Record current behaviour and create regression test checklists.
-- [ ] Identify common .NET/BepInEx needs and common Java/Fabric needs separately.
-- **Exit criteria:** each mod has a reviewed dependency map and migration estimate based on source code, not assumptions.
+### Phase 1 — Consolidate existing mod repositories
+- [x] Import each existing mod repository into its own game folder under `mods/`.
+- [x] Preserve the original project structure, source, build files, documentation, manifests, workflows, tests and mod-owned assets in frozen `legacy/` snapshots.
+- [x] Record upstream commit provenance and import verification in `mods/BASELINES.md`.
+- [ ] Finish any remaining import of mod-owned assets or files that were not part of the initial source snapshots.
+- **Exit criteria:** all four mod projects are together in this repository, with the original snapshots kept unchanged and separate standalone workspaces ready.
 
-### Phase 2 — Twitch integration design and proof of concept
+### Phase 2 — Work through the mods
+- [ ] Start with R.E.P.O. and move its existing implementation into `mods/repo/standalone/`.
+- [ ] Preserve gameplay behaviour while separating it from mandatory hosted services.
+- [ ] Build and test the standalone project before moving to the next game.
+- [ ] Repeat for PEAK, Minecraft and Stardew Valley.
+- **Exit criteria:** each mod has its own standalone project and verified baseline functionality.
+
+### Phase 3 — Twitch integration design and proof of concept
 - [ ] Register/confirm the Twitch application(s), ownership, redirect strategy and required scopes.
 - [ ] Decide whether website and desktop clients share a Twitch application or use separate applications; document the security and operational trade-offs.
 - [ ] Define local OAuth flow (prefer Authorization Code with PKCE for native clients where supported).
@@ -78,8 +83,7 @@ The Mod Hub is a new product surface. The existing Control Center, Event Hub, an
 - [ ] Add automated tests for parsing, deduplication, reconnect and token lifecycle.
 - **Exit criteria:** reference clients in both runtimes meet the same event-contract tests.
 
-### Phase 4 — First game migration: R.E.P.O. (proposed)
-- [x] Complete the initial R.E.P.O. source/dependency audit and record it in `docs/REPO-MIGRATION-AUDIT.md`.
+### Phase 4 — Standalone Twitch integration
 - [x] Create an isolated standalone BepInEx project shell in `mods/repo/standalone/` (gameplay and Twitch integration are not yet ported).
 - [ ] Create the standalone test branch/package and validate the first build without changing the live release line.
 - [ ] Replace mandatory Control Center authentication/event dependencies with the shared local Twitch adapter.

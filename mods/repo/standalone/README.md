@@ -22,7 +22,6 @@ This is the independent R.E.P.O. mod project. The existing production implementa
 - Multiplayer: Photon PUN
 - Plugin development ID: `com.spectrum.repomod.standalone` (temporary; release identity must be decided before public replacement)
 - Build instructions: [docs/BUILDING.md](docs/BUILDING.md)
-- Source audit: [R.E.P.O. migration audit](../../../docs/REPO-MIGRATION-AUDIT.md)
 
 ## Project layout
 
@@ -46,4 +45,4 @@ This is deliberately a small foundation. The exact source split may change durin
 5. [ ] Connect supported local Twitch events to game actions.
 6. [ ] Validate single-player, host/client multiplayer, reconnect and clean-install behaviour.
 
-See [the migration audit](../../../docs/REPO-MIGRATION-AUDIT.md) for the current dependency map, feature inventory, risks and open decisions.
+The original implementation remains available in `../legacy/`. We will move and adapt it here in working increments, then build and test the result.
