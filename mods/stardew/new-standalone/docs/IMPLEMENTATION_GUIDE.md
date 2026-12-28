@@ -129,7 +129,7 @@ Living execution checklist. Update this document in the same commit as every mea
 
 - Imported the existing monster catalogue, progression snapshot, location pools, and diagnostics into the new namespace.
 - Replaced the Spectrum-command-based spawner with a small local adapter accepting `SpawnRequest`.
-- Added host-only local console tests: `sss_spawn_random`, `sss_spawn`, and `sss_spawn_horde`.
+- Added host-only local console tests: `sss_spawn_random`, `sss_spawn`, and `sss_spawn_horde`.\n- Added `sss_catalog_test` (constructor/setup checks without world insertion) and `sss_pool_status` (progression/pool diagnostics).
 - The new gameplay path contains no Twitch client, Spectrum networking types, gateway URL, or Control Center dependency.
 - Build and in-game constructor/progression tests have not yet been run.
 

@@ -24,6 +24,8 @@ internal sealed class ModEntry : Mod
         helper.ConsoleCommands.Add("sss_spawn_random", "Spawn one progression-eligible random monster. Usage: sss_spawn_random [easy|normal|hard]", this.OnSpawnRandom);
         helper.ConsoleCommands.Add("sss_spawn", "Spawn a named progression-eligible monster. Usage: sss_spawn <monster name or ID>", this.OnSpawnNamed);
         helper.ConsoleCommands.Add("sss_spawn_horde", "Spawn a group of progression-eligible random monsters. Usage: sss_spawn_horde [count]", this.OnSpawnHorde);
+        helper.ConsoleCommands.Add("sss_catalog_test", "Validate every supported monster constructor without adding monsters to the world.", this.OnCatalogTest);
+        helper.ConsoleCommands.Add("sss_pool_status", "Show the active save's unlocked monster pools and catalogue validation status.", this.OnPoolStatus);
 
         this.Monitor.Log("Stardew Stream Summons loaded. Twitch connection is not configured yet.", LogLevel.Info);
     }
@@ -79,6 +81,50 @@ internal sealed class ModEntry : Mod
         }
 
         this.ExecuteLocalSpawn(new SpawnRequest(Count: Math.Clamp(count, 1, 50)));
+    }
+
+    private void OnCatalogTest(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || !Context.IsMainPlayer || Game1.player is null)
+        {
+            this.Monitor.Log("Load a save as the host before running the monster catalogue test.", LogLevel.Warn);
+            return;
+        }
+
+        int passed = 0;
+        int failed = 0;
+        foreach (string displayName in MonsterCatalog.GetAllTestableTypes())
+        {
+            if (!MonsterCatalog.TryGetCanonicalType(displayName, out string id, ignoreProgression: true) ||
+                !MonsterCatalog.TryCreateMonster(id, Game1.player.Position, out _, out string error, ignoreProgression: true))
+            {
+                failed++;
+                this.Monitor.Log($"CATALOG TEST FAILED | {displayName} | {error}", LogLevel.Error);
+                continue;
+            }
+
+            passed++;
+        }
+
+        this.Monitor.Log($"Monster catalogue test complete: {passed} passed, {failed} failed, {passed + failed} checked. No monsters were added to the world.", failed == 0 ? LogLevel.Info : LogLevel.Error);
+    }
+
+    private void OnPoolStatus(string command, string[] args)
+    {
+        if (!Context.IsWorldReady || Game1.player is null)
+        {
+            this.Monitor.Log("Load a save before checking monster pool progression.", LogLevel.Warn);
+            return;
+        }
+
+        MonsterProgressionSnapshot progression = MonsterProgressionSnapshot.Read(Game1.player, useTestOverride: false);
+        IReadOnlyList<MonsterPool> pools = MonsterLocationPools.GetUnlockedPools(progression);
+        IReadOnlyList<string> eligible = MonsterCatalog.GetEligibleTypes();
+        IReadOnlyList<string> issues = MonsterCatalog.GetCatalogValidationIssues();
+        this.Monitor.Log($"Progression: {progression.ProgressionStageName} | Combat {progression.CombatLevel}/10 | Area {progression.CurrentAreaName}", LogLevel.Info);
+        this.Monitor.Log($"Unlocked pools: {string.Join(", ", pools)}", LogLevel.Info);
+        this.Monitor.Log($"Eligible monster variants: {eligible.Count}/{MonsterCatalog.AllTypes.Count}", LogLevel.Info);
+        this.Monitor.Log(issues.Count == 0 ? "Monster catalogue and pool validation passed." : $"Catalogue issues ({issues.Count}): {string.Join(" | ", issues)}", issues.Count == 0 ? LogLevel.Info : LogLevel.Warn);
     }
 
     private void ExecuteLocalSpawn(SpawnRequest request)
