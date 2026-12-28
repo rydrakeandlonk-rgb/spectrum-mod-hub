@@ -52,14 +52,14 @@ The Mod Hub is a new product surface. The existing Control Center, Event Hub, an
 - [x] Import each existing mod repository into its own game folder under `mods/`.
 - [x] Preserve the original project structure, source, build files, documentation, manifests, workflows, tests and mod-owned assets in frozen `legacy/` snapshots.
 - [x] Record upstream commit provenance and import verification in `mods/BASELINES.md`.
-- [ ] Finish any remaining import of mod-owned assets or files that were not part of the initial source snapshots.
+- [x] Copy the imported project files into their matching `standalone/` workspaces as the starting point for each migration.
 - **Exit criteria:** all four mod projects are together in this repository, with the original snapshots kept unchanged and separate standalone workspaces ready.
 
 ### Phase 2 — Work through the mods
-- [ ] Start with R.E.P.O. and move its existing implementation into `mods/repo/standalone/`.
+- [x] Copy the complete mod-owned project source, build files, documentation, tests, manifests, workflows and assets into each game's `standalone/` workspace, preserving the original folder structure.
+- [ ] Work through R.E.P.O., PEAK, Minecraft and Stardew Valley one at a time to adapt each copied project for standalone operation.
 - [ ] Preserve gameplay behaviour while separating it from mandatory hosted services.
-- [ ] Build and test the standalone project before moving to the next game.
-- [ ] Repeat for PEAK, Minecraft and Stardew Valley.
+- [ ] Build and test each standalone project before considering that game complete.
 - **Exit criteria:** each mod has its own standalone project and verified baseline functionality.
 
 ### Phase 3 — Twitch integration design and proof of concept

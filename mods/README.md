@@ -14,6 +14,10 @@ The four existing projects are together here:
 
 See [BASELINES.md](BASELINES.md) for the upstream repositories, pinned source commits and import details.
 
+## Current state
+
+The original project files have been copied into all four `standalone/` folders, keeping their original internal layouts. This is a source consolidation step only: the standalone copies still need to be adapted, built and tested one game at a time.
+
 ## Work boundaries
 
 - Keep each game in its own directory. Do not combine game-specific source projects.

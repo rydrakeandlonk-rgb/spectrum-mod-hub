@@ -35,3 +35,17 @@ The four existing production mod projects have been brought into this repository
 - [x] PEAK snapshot copied and Git-blob-verified.
 - [x] Stardew Valley snapshot copied and Git-blob-verified.
 - [x] Minecraft snapshot copied and Git-blob-verified.
+
+
+## Standalone working copies
+
+The project files from each pinned baseline have also been copied into the corresponding `standalone/` folder, preserving their original internal paths. These are the working copies for the next migration stage; they are not yet confirmed standalone builds and have not all been adapted or tested.
+
+| Game | Files copied into standalone | Status |
+|---|---:|---|
+| R.E.P.O. | 35 original project files, plus the existing standalone shell files | Source copied; adaptation and build validation pending |
+| PEAK | 30 | Source copied; adaptation and build validation pending |
+| Stardew Valley | 44 | Source copied; adaptation and build validation pending |
+| Minecraft | 12 | Source copied; adaptation and build validation pending |
+
+The `legacy/` directories remain the frozen reference snapshots. Future edits belong in `standalone/`.
