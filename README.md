@@ -81,3 +81,26 @@ Any exceptions must be clearly documented as optional or unsupported advanced fu
 ## Working approach
 
 All migration work should happen in this repository and in explicitly designated standalone branches or new standalone repositories/packages. Do not change existing production branches or deployments as part of this project without a separate, explicit approval.
+
+
+## Repository layout
+
+Game source is organised under `mods/<game>/`:
+
+```text
+mods/
+  repo/
+    legacy/       # Frozen copy of the current Control Center-integrated source
+    standalone/   # New independent implementation
+  peak/
+    legacy/
+    standalone/
+  stardew/
+    legacy/
+    standalone/
+  minecraft/
+    legacy/
+    standalone/
+```
+
+The `legacy` directories are reference snapshots, not active development targets. The `standalone` directories are where independent migration work happens. See [baseline provenance](mods/BASELINES.md) for the pinned upstream revisions and import status.
