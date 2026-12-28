@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>SpectrumRepoStandalone</AssemblyName>
+    <RootNamespace>SpectrumRepoStandalone</RootNamespace>
+    <Version>0.1.0</Version>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(REPO_GAME_MANAGED_DIR)</GameManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/Plugin.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.*" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Game-provided Unity assemblies are supplied by the user's local R.E.P.O. install. -->
+  <ItemGroup>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameManagedDir)/UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManagedDir)/UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateLocalGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(GameManagedDir)' == ''"
+           Text="Set REPO_GAME_MANAGED_DIR (or GameManagedDir) to the R.E.P.O. *_Data/Managed directory before building." />
+    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.CoreModule.dll')"
+           Text="UnityEngine.CoreModule.dll was not found in GameManagedDir: $(GameManagedDir)" />
+    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.IMGUIModule.dll')"
+           Text="UnityEngine.IMGUIModule.dll was not found in GameManagedDir: $(GameManagedDir)" />
+    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.InputLegacyModule.dll')"
+           Text="UnityEngine.InputLegacyModule.dll was not found in GameManagedDir: $(GameManagedDir)" />
+  </Target>
+</Project>
