@@ -3,7 +3,7 @@
 Living execution checklist. Update this document in the same commit as every meaningful implementation change.
 
 **Last updated:** 2026-12-28  
-**Current phase:** Phase 1 — clean project foundation  
+**Current phase:** Phase 2 — Stardew gameplay foundation  
 **Overall status:** In progress
 
 ## Status key
@@ -28,32 +28,34 @@ Living execution checklist. Update this document in the same commit as every mea
 - [x] Create an independent SMAPI project and assembly identity.
 - [x] Create a new SMAPI manifest with no Spectrum or GMCM dependency.
 - [x] Add a standalone SMAPI entry point and local configuration model.
-- [x] Add distinct trigger types: chat, chat commands, Bits, and channel points.
+- [x] Add distinct trigger types: chat, commands, Bits, and channel points.
 - [x] Add per-trigger settings and validation.
 - [x] Add a provider-neutral rules engine for enablement, chance, and cooldown evaluation.
 - [ ] Build against the target Stardew/SMAPI environment.
 - [ ] Add automated tests for probability, cooldowns, and independent trigger state.
-- [ ] Add active CI workflow at repository root or another supported workflow path.
+- [ ] Add active CI workflow.
 
 **Acceptance:** Project compiles independently, contains no Spectrum endpoint/client dependency, and rules can be tested without Twitch or Stardew.
 
 ## Phase 2 — Reuse the proven Stardew gameplay system
 
-- [ ] Review reference monster catalogue, constructor logic, progression model, location pools, and spawner.
-- [ ] Identify and remove Spectrum command/networking types from gameplay dependencies.
-- [ ] Copy/adapt minimum required gameplay files into the new project.
-- [ ] Introduce provider-neutral `SpawnRequest`.
-- [ ] Route developer test commands through the same spawn pipeline as Twitch events.
-- [ ] Preserve progression-aware eligibility and safe spawn placement.
-- [ ] Validate monster constructors and pool definitions.
+- [x] Review the reference monster catalogue, constructor logic, progression model, location pools, and spawner.
+- [x] Identify Spectrum command/networking dependencies in the old spawner and entry point.
+- [x] Copy/adapt the monster catalogue, progression snapshot, location pools, and pool diagnostics into the new project.
+- [x] Introduce provider-neutral `SpawnRequest`.
+- [x] Replace the old command/network-coupled spawner with a local Stardew gameplay adapter.
+- [x] Add local developer console commands that use the same spawn request path intended for Twitch events.
+- [ ] Build against the target Stardew/SMAPI environment.
+- [ ] Run catalogue validation and constructor tests in a loaded host save.
+- [ ] Verify progression gates and safe tile selection in-game.
 
 **Acceptance:** Local developer commands spawn eligible monsters without a Twitch account or network connection.
 
 ## Phase 3 — Twitch OAuth and account connection
 
 - [ ] Confirm public Twitch application registration and callback approach.
-- [ ] Implement desktop OAuth with PKCE; no client secret in the mod.
-- [ ] Implement token persistence and platform-appropriate secure storage.
+- [ ] Verify supported desktop OAuth flow, redirect URI, and required scopes against current Twitch documentation.
+- [ ] Implement token persistence using platform-appropriate secure storage.
 - [ ] Implement token refresh, logout, revocation, and invalid-token recovery.
 - [ ] Show connected broadcaster identity and status in-game.
 - [ ] Ensure tokens never enter logs, source control, or multiplayer messages.
@@ -123,11 +125,18 @@ Living execution checklist. Update this document in the same commit as every mea
 
 ## Change log
 
+### 2026-12-28 — Phase 2 gameplay foundation
+
+- Imported the existing monster catalogue, progression snapshot, location pools, and diagnostics into the new namespace.
+- Replaced the Spectrum-command-based spawner with a small local adapter accepting `SpawnRequest`.
+- Added host-only local console tests: `sss_spawn_random`, `sss_spawn`, and `sss_spawn_horde`.
+- The new gameplay path contains no Twitch client, Spectrum networking types, gateway URL, or Control Center dependency.
+- Build and in-game constructor/progression tests have not yet been run.
+
 ### 2026-12-28 — Initial project foundation
 
 - Created independent `StardewStreamSummons` SMAPI project and manifest.
 - Added local configuration with independent defaults for chat, commands, Bits, and channel points.
 - Added provider-neutral trigger kinds, rule model, validation, and chance/cooldown engine.
 - Added this implementation guide and the design document.
-- Twitch network code and Stardew monster gameplay code are not connected yet.
-- Build and automated tests have not been run.
+- Twitch network code and Stardew monster gameplay code were not connected at that stage.
