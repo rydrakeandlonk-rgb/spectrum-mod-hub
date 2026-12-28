@@ -197,3 +197,22 @@ A mod is standalone-ready only when all applicable checks pass:
 - Do not overwrite existing release assets or repoint existing download links.
 - Keep standalone versioning and compatibility metadata independent until a deliberate consolidation decision is made.
 - Any later shared-code extraction from production projects must be reviewed for regression risk and explicitly approved.
+
+
+## 9. Baseline source preservation (required before migration)
+
+Before modifying or porting any game mod, import a complete, unmodified snapshot of its current source into this repository under `mods/<game>/legacy/`. Record the exact upstream commit SHA, source repository, import date and any exclusions in `mods/BASELINES.md`.
+
+The new independent implementation belongs in the sibling `mods/<game>/standalone/` directory. Do not develop directly in `legacy/`.
+
+- [ ] Import complete R.E.P.O. source snapshot into `mods/repo/legacy/`.
+- [ ] Import complete PEAK source snapshot into `mods/peak/legacy/`.
+- [ ] Import complete Stardew Valley source snapshot into `mods/stardew/legacy/`.
+- [ ] Import complete Minecraft source snapshot into `mods/minecraft/legacy/`.
+- [ ] Verify each snapshot against its recorded upstream commit (tracked file list and content).
+- [ ] Add a short README to each legacy directory explaining its provenance and frozen status.
+- [ ] Create the corresponding standalone directories and project scaffolds only when each migration begins.
+
+**Important:** a README or placeholder folder is not a completed source snapshot. Mark a baseline imported only after the tracked source files have been copied and verified. Avoid copying build outputs, game binaries, secrets, local credentials, or generated files unless there is a documented reason and redistribution rights have been checked.
+
+**Updated sequencing:** baseline import is a gate between Phase 1 audit and any game migration. The audit can inspect upstream repositories, but the standalone implementation should not begin until the relevant legacy snapshot is present and verified.
