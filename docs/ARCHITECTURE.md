@@ -212,3 +212,15 @@ Direct manual downloads remain available.
 Collect only what is required to operate the service. The initial product does not need detailed viewer analytics. Avoid central storage of chat content. Logs should focus on operational events (connection state, subscription state, package version, error category) and redact tokens and personal data.
 
 Any telemetry, crash reporting or download analytics should have a documented purpose, retention period and user-facing disclosure. Prefer opt-in for diagnostic uploads.
+
+
+## 11. In-repository game source organisation
+
+The Mod Hub repository also serves as the migration workspace. Each game has two intentionally separate areas:
+
+- `mods/<game>/legacy/`: frozen source snapshot from the existing production repository, pinned to an immutable commit.
+- `mods/<game>/standalone/`: new independent implementation and its build/package configuration.
+
+This is a source-management convention, not a runtime dependency. The standalone projects must not import or execute code from the legacy folders at runtime. Copy relevant source into standalone when beginning a migration, then refactor it there. Keep provenance and comparison information in the baseline manifest.
+
+A baseline import must be a real, verified source snapshot. Empty directories and explanatory README files are scaffolding only, not a substitute for importing the original files.
