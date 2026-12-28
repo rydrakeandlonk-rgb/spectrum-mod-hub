@@ -79,8 +79,9 @@ The Mod Hub is a new product surface. The existing Control Center, Event Hub, an
 - **Exit criteria:** reference clients in both runtimes meet the same event-contract tests.
 
 ### Phase 4 — First game migration: R.E.P.O. (proposed)
-- [ ] Complete the R.E.P.O. dependency audit.
-- [ ] Create a standalone development branch/package without changing the live release line.
+- [x] Complete the initial R.E.P.O. source/dependency audit and record it in `docs/REPO-MIGRATION-AUDIT.md`.
+- [x] Create an isolated standalone BepInEx project shell in `mods/repo/standalone/` (gameplay and Twitch integration are not yet ported).
+- [ ] Create the standalone test branch/package and validate the first build without changing the live release line.
 - [ ] Replace mandatory Control Center authentication/event dependencies with the shared local Twitch adapter.
 - [ ] Preserve existing spawn logic, settings, streamer validation and gameplay behaviour where possible.
 - [ ] Explicitly separate optional Control Center features from standalone core behaviour.
