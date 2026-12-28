@@ -191,3 +191,48 @@ A migration is complete only when:
 - package metadata and dependencies are correct;
 - support and rollback instructions exist;
 - the standalone release is published without replacing the existing production release.
+
+
+## 9. In-repository source layout
+
+Every game gets a paired directory:
+
+```text
+mods/
+  repo/
+    legacy/
+    standalone/
+  peak/
+    legacy/
+    standalone/
+  stardew/
+    legacy/
+    standalone/
+  minecraft/
+    legacy/
+    standalone/
+```
+
+### Legacy directories
+- Contain an exact, frozen source snapshot from the existing production repository at a recorded commit.
+- Preserve project files, source, documentation, build scripts and relevant workflows needed to understand/rebuild the baseline.
+- Exclude secrets, local machine state, caches, generated build outputs and third-party game assemblies/binaries unless there is a clear, licensed requirement.
+- Include a README with the upstream URL, commit SHA, import date, exclusions and a warning not to develop here.
+- Do not apply formatting, refactors, renames or standalone changes to the snapshot.
+
+### Standalone directories
+- Contain the independent version being developed for the Mod Hub.
+- May begin as a copy of the relevant legacy project when migration starts, followed by deliberate refactoring.
+- Must document changes and preserve a clear comparison path to the legacy baseline.
+- Must not rely on Control Center membership, pairing or Event Hub for documented core functionality.
+
+### Import verification
+For each baseline:
+1. Pin the exact upstream commit SHA.
+2. Compare the upstream tracked file list with the imported snapshot.
+3. Verify content hashes for imported text/source files and binary assets that are intentionally included.
+4. Record any exclusions and the reason for each.
+5. Confirm no credentials, local configuration or unrelated game binaries were imported.
+6. Mark the baseline as imported only after verification.
+
+Do not use a moving branch name such as `main` as the only provenance reference.
