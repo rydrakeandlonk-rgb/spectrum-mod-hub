@@ -95,8 +95,10 @@ internal sealed class ModEntry : Mod
         int failed = 0;
         foreach (string displayName in MonsterCatalog.GetAllTestableTypes())
         {
-            if (!MonsterCatalog.TryGetCanonicalType(displayName, out string id, ignoreProgression: true) ||
-                !MonsterCatalog.TryCreateMonster(id, Game1.player.Position, out _, out string error, ignoreProgression: true))
+            string error = "";
+            bool created = MonsterCatalog.TryGetCanonicalType(displayName, out string id, ignoreProgression: true) &&
+                MonsterCatalog.TryCreateMonster(id, Game1.player.Position, out _, out error, ignoreProgression: true);
+            if (!created)
             {
                 failed++;
                 this.Monitor.Log($"CATALOG TEST FAILED | {displayName} | {error}", LogLevel.Error);
