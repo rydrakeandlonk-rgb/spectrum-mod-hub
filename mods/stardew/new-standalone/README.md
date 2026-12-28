@@ -1,24 +1,24 @@
-# Stardew Valley — Standalone Mod (New Build)
+# Stardew Stream Summons
 
-This directory is the clean development home for the new standalone Stardew Valley mod.
+Standalone Twitch-connected monster summoning for Stardew Valley.
 
-## Separation from reference projects
+This is the new product workspace. It is separate from the preserved `../legacy/` snapshot and the imported `../standalone/` reference project.
 
-- `../legacy/` is the preserved upstream snapshot. Do not edit it.
-- `../standalone/` is the imported working copy of the existing Spectrum Stardew mod. It is a reference source only for this new build; do not treat it as the new product or deploy it.
-- This directory contains the new standalone implementation. New code, project files, configuration, tests, and packaging belong here.
+## Current status
 
-## Product direction
+Early development. An independent SMAPI project, local trigger configuration, and provider-neutral trigger rules engine are scaffolded. Twitch connectivity and Stardew monster spawning are not connected yet.
 
-The mod connects directly to the streamer's Twitch channel after local OAuth authorisation. Twitch chat messages, chat commands, Bits, and channel point redemptions are handled inside the mod. Trigger rules and game behaviour are configured locally in-game; no Spectrum account, membership, pairing service, or hosted event relay is required.
+## Documentation
 
-## Development principles
+- [Design document](docs/DESIGN.md)
+- [Step-by-step implementation guide](docs/IMPLEMENTATION_GUIDE.md)
 
-1. Keep Twitch transport separate from trigger rules.
-2. Keep trigger rules separate from Stardew-specific monster spawning.
-3. Reuse or adapt proven monster catalogue, progression, pool, and spawn mechanics from the reference project where appropriate; recreate components cleanly when that is safer.
-4. Keep all game-state changes on the SMAPI/game thread.
-5. Never connect development builds to production Spectrum services.
-6. Do not modify either reference directory as part of new-build work.
+## Build
 
-The new project will be scaffolded and implemented here incrementally. No source files have been copied into this directory yet.
+Requires the .NET SDK and a compatible Stardew Valley/SMAPI development environment.
+
+```sh
+dotnet build StardewStreamSummons.csproj
+```
+
+The build has not yet been verified in this workspace.
