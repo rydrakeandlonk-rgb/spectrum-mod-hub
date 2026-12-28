@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "spectrum_chat_summons",
+  "version": "${version}",
+  "name": "Spectrum Chat Summons",
+  "description": "Client-side Twitch Channel Point mob summons for Spectrum Minecraft streams.",
+  "authors": ["Rydrake & Lonk"],
+  "contact": {
+    "sources": "https://github.com/rydrakeandlonk-rgb/Chat-Summons-Minecraft"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.rydrake.spectrum.chatsummons.ChatSummonsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": ">=0.169.4"
+  }
+}
