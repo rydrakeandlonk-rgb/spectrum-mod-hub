@@ -1,0 +1,10 @@
+{
+  "Name": "Stardew Stream Summons",
+  "Author": "RydrakeAndLonk",
+  "Version": "0.1.0",
+  "Description": "A standalone Twitch-connected monster summoning mod for Stardew Valley.",
+  "UniqueID": "RydrakeAndLonk.StardewStreamSummons",
+  "EntryDll": "StardewStreamSummons.dll",
+  "MinimumApiVersion": "4.5.0",
+  "Dependencies": []
+}
