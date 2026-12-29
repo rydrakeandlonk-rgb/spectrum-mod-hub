@@ -1,0 +1,36 @@
+name: Stardew Stream Summons
+
+on:
+  push:
+    paths:
+      - "mods/stardew/new-standalone/**"
+      - ".github/workflows/stardew-standalone.yml"
+  pull_request:
+    paths:
+      - "mods/stardew/new-standalone/**"
+      - ".github/workflows/stardew-standalone.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mods/stardew/new-standalone
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore StardewStreamSummons.csproj
+
+      - name: Build
+        run: dotnet build StardewStreamSummons.csproj --configuration Release --no-restore

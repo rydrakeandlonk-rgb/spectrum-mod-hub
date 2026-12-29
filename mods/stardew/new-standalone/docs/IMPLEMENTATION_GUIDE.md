@@ -125,7 +125,7 @@ Living execution checklist. Update this document in the same commit as every mea
 
 ## Change log
 
-### 2026-12-28 — Phase 2 gameplay foundation
+### 2026-12-29 — Build automation\n\n- Added `.github/workflows/stardew-standalone.yml` to restore and build the new standalone project on changes to its directory, pull requests, and manual dispatch.\n- The workflow has been added but has not yet been observed completing; build status remains unverified.\n\n### 2026-12-28 — Phase 2 gameplay foundation
 
 - Imported the existing monster catalogue, progression snapshot, location pools, and diagnostics into the new namespace.
 - Replaced the Spectrum-command-based spawner with a small local adapter accepting `SpawnRequest`.
