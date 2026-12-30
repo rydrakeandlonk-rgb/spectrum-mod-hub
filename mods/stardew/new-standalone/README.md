@@ -6,7 +6,7 @@ This is the new product workspace. It is separate from the preserved `../legacy/
 
 ## Current status
 
-Early development. An independent SMAPI project, local trigger configuration, and provider-neutral trigger rules engine are scaffolded. Twitch connectivity and Stardew monster spawning are not connected yet.
+Early development. An independent SMAPI project, local trigger configuration, provider-neutral trigger rules engine, and Stardew gameplay foundation are in place. Twitch connectivity and trigger-to-spawn integration are not implemented yet.
 
 ## Documentation
 
@@ -15,10 +15,12 @@ Early development. An independent SMAPI project, local trigger configuration, an
 
 ## Build
 
-Requires the .NET SDK and a compatible Stardew Valley/SMAPI development environment.
+GitHub Actions builds this project using the official SMAPI reference-assembly workflow. The hosted runner does not need a paid Stardew Valley installation: it downloads public reference assemblies for compile-time checks.
+
+For local development, install Stardew Valley and SMAPI, then run:
 
 ```sh
 dotnet build StardewStreamSummons.csproj
 ```
 
-The build has not yet been verified in this workspace.
+CI compilation against reference assemblies does not replace in-game testing against the target Stardew Valley and SMAPI versions.
