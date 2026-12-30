@@ -1,8 +1,8 @@
 # Stardew Stream Summons — Design Document
 
-**Status:** Initial architecture baseline  
+**Status:** Initial implementation in progress  
 **Product version:** 0.1.0 development  
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-31
 
 ## 1. Product goal
 
@@ -32,6 +32,15 @@ Converts Twitch-specific payloads into provider-neutral events: event kind, view
 ### 3.3 Trigger rules engine
 
 Evaluates local configuration for each event source. It handles enablement, probability, channel-wide cooldown, and per-viewer cooldown. It emits a provider-neutral spawn request, not a game object.
+
+Implementation baseline:
+- Trigger kinds are independent: ordinary chat, chat command, Bits, and channel points.
+- Each rule has its own enablement, spawn count, chance denominator, channel cooldown, and optional per-viewer cooldown.
+- A denominator of 1 is guaranteed; 100 means a one-in-one-hundred chance.
+- A failed probability roll does not consume cooldown.
+- Channel and per-viewer cooldowns are recorded only for accepted events.
+- Cooldown state can be reset when the game session lifecycle resets the rules engine.
+- Automated tests run against this pure rules layer without SMAPI, Stardew, or Twitch references.
 
 ### 3.4 Stardew gameplay adapter
 

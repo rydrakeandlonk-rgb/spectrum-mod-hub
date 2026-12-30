@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "mods/stardew/new-standalone/**"
+      - "tests/stardew-trigger-rules/**"
       - ".github/workflows/stardew-standalone.yml"
   pull_request:
     paths:
       - "mods/stardew/new-standalone/**"
+      - "tests/stardew-trigger-rules/**"
       - ".github/workflows/stardew-standalone.yml"
   workflow_dispatch:
 
@@ -17,9 +19,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: mods/stardew/new-standalone
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,8 +26,13 @@ jobs:
       - name: Prepare Stardew build environment
         uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
 
-      - name: Restore dependencies
+      - name: Restore mod dependencies
+        working-directory: mods/stardew/new-standalone
         run: dotnet restore StardewStreamSummons.csproj
 
-      - name: Build
+      - name: Build mod
+        working-directory: mods/stardew/new-standalone
         run: dotnet build StardewStreamSummons.csproj --configuration Release --no-restore
+
+      - name: Run trigger rules tests
+        run: dotnet test tests/stardew-trigger-rules/TriggerRules.Tests.csproj --configuration Release

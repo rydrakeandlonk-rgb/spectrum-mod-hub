@@ -32,8 +32,8 @@ Living execution checklist. Update this document in the same commit as every mea
 - [x] Add per-trigger settings and validation.
 - [x] Add a provider-neutral rules engine for enablement, chance, and cooldown evaluation.
 - [x] Add GitHub Actions CI using SMAPI's official reference-assembly build environment.
-- [ ] Confirm a successful CI build against the available reference assemblies.
-- [ ] Add automated tests for probability, cooldowns, and independent trigger state.
+- [x] Add isolated automated tests for trigger rules and cooldown behaviour.
+- [ ] Confirm successful CI build and test results.
 
 **Acceptance:** Project compiles independently, contains no Spectrum endpoint/client dependency, and rules can be tested without Twitch or Stardew.
 
@@ -124,6 +124,13 @@ Living execution checklist. Update this document in the same commit as every mea
 **Acceptance:** A new streamer can install, authorise Twitch, configure triggers, and use the mod without Spectrum infrastructure.
 
 ## Change log
+
+### 2026-12-31 — Add trigger rules unit tests
+
+- Added a standalone .NET test project that links only the provider-neutral trigger rules source files. It does not load SMAPI, Stardew, or Twitch.
+- Covered guaranteed spawn counts, disabled rules, failed probability not consuming cooldown, channel-wide cooldown, per-viewer cooldown, trigger independence, and cooldown reset.
+- Extended GitHub Actions to run the test suite after compiling the mod.
+- Tests are pending the next GitHub Actions result.
 
 ### 2026-12-31 — Fix CI game-reference environment
 
